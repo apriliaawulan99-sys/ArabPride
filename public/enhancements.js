@@ -156,14 +156,45 @@
     const switcher=$('.assessment-switch',assessment);if(switcher)switcher.remove();const postTab=$('#post-area');if(postTab)postTab.hidden=false;
     const h=assessment.querySelector('.panel-title h3');if(h)h.textContent='Pre-test · 30 soal';const desc=assessment.querySelector('.panel-title p:last-child');if(desc)desc.textContent='Asesmen awal sebelum membaca dan mempelajari analisis nahwu-sharaf.';
     const oldNote=assessment.querySelector('.note');if(oldNote)oldNote.textContent='Kerjakan sebelum membuka ruang baca. Soal menilai kemampuan mengenali fungsi kata dan hubungan antarkata dalam konteks.';
-    const buttons=[['assessment','01 · Pre-test'],['reading','02 · Ruang Baca'],['lesson','03 · Analisis'],['games','04 · Pilihan Games'],['post-assessment','05 · Post-test'],['report','06 · Hasil Belajar']];nav.innerHTML='';buttons.forEach(([id,label],i)=>{const b=make('button','tab'+(i===0?' active':''),label);b.type='button';b.dataset.panel=id;b.addEventListener('click',()=>show(id));nav.append(b);});
+    const buttons=[['home','Home'],['assessment','Pre-test'],['reading','Ruang Baca'],['lesson','Analisis Nahwu-Sharaf'],['games','Mini Games'],['post-assessment','Post-test'],['report','Hasil Belajar']];
+    // Promote the original hero into its own Home page; all learning panels remain intact.
+    const hero=$('.hero');
+    let home=$('#home');
+    if(!home){home=make('section','panel home-page');home.id='home';if(hero)home.append(hero);learning.insertBefore(home,learning.firstChild);}
+    const sectionHeading=$('.section-heading',learning);if(sectionHeading)sectionHeading.hidden=true;
+    // A persistent site-wide navigation replaces the old in-section tab strip.
+    let siteNav=$('.site-nav');
+    if(!siteNav){siteNav=make('nav','site-nav');siteNav.setAttribute('aria-label','Navigasi utama');$('.topbar')?.append(siteNav);}
+    siteNav.innerHTML='';
+    buttons.forEach(([id,label])=>{const b=make('button','site-nav-link',label);b.type='button';b.dataset.page=id;b.setAttribute('aria-label','Buka halaman '+label);siteNav.append(b);});
+    nav.hidden=true;
     assessment.parentElement.insertBefore(assessment,reading);
-    function show(id){$$('.panel',learning).forEach(p=>{p.classList.toggle('active',p.id===id);if(p.id===id){p.classList.remove('page-enter');void p.offsetWidth;p.classList.add('page-enter');}});$$('.tab',nav).forEach(b=>b.classList.toggle('active',b.dataset.panel===id || (id.startsWith('game-')&&b.dataset.panel==='games')));if(id==='post-assessment'&&window.preScore===undefined){const note=$('#post-assessment .quiz-intro');if(note)note.textContent='Kamu dapat melihat post-test, tetapi sebaiknya kerjakan pre-test terlebih dahulu agar hasil perkembangan dapat dibandingkan.';}}
+    function show(id){
+      const pages=$$('.panel',learning);
+      pages.forEach(p=>{p.classList.toggle('active',p.id===id);if(p.id===id){p.classList.remove('page-enter');void p.offsetWidth;p.classList.add('page-enter');}});
+      $$('.site-nav-link',siteNav).forEach(b=>{const active=b.dataset.page===id || (id.startsWith('game-')&&b.dataset.page==='games');b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+      if(id==='post-assessment'&&window.preScore===undefined){const note=$('#post-assessment .quiz-intro');if(note)note.textContent='Kamu dapat melihat post-test, tetapi sebaiknya kerjakan pre-test terlebih dahulu agar hasil perkembangan dapat dibandingkan.';}
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    $$('.site-nav-link',siteNav).forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+    const brand=$('.brand');if(brand){brand.href='#home';brand.addEventListener('click',e=>{e.preventDefault();show('home');});}
+    const homeCta=$('.home-page .primary-link');if(homeCta){homeCta.href='#assessment';homeCta.textContent='Mulai Pre-test →';homeCta.addEventListener('click',e=>{e.preventDefault();show('assessment');});}
+    // Consistent return controls on every destination, including individual game pages.
+    const previous={assessment:'home',reading:'assessment',lesson:'reading',games:'lesson','post-assessment':'games',report:'post-assessment'};
+    {
+      $$('.panel',learning).forEach(page=>{
+        if(page.id==='home'||page.querySelector('.page-back'))return;
+        const back=make('div','button-row page-back');
+        const b=make('button','secondary','← Kembali');b.type='button';
+        b.addEventListener('click',()=>show(previous[page.id]||'games'));
+        back.append(b);page.append(back);
+      });
+    }
     $$('[data-goto]',learning).forEach(b=>{b.onclick=()=>show(b.dataset.goto);});
     // Existing game navigation now routes to the complete game panel.
     const lessonBtn=$('#lesson [data-goto="assessment"]');if(lessonBtn){lessonBtn.dataset.goto='games';lessonBtn.textContent='Lanjut ke mini games →';}
     const readBtn=$('#reading [data-goto="lesson"]');if(readBtn)readBtn.textContent='Lanjut ke analisis nahwu-sharaf →';
-    show('assessment');
+    show('home');
   }
   document.addEventListener('DOMContentLoaded',()=>{
     // extra.js registers its renderer first; this callback runs after it.

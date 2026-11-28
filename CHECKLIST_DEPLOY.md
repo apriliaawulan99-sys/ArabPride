@@ -2,7 +2,7 @@
 
 ## Sebelum unggah
 - [ ] ZIP sudah diekstrak.
-- [ ] `public` berisi `index.html`, `style.css`, `app.js`.
+- [ ] `public` berisi `index.html`, `style.css`, `app.js`, `extra.js`, dan `enhancements.js`.
 - [ ] `vercel.json` berada di folder utama.
 - [ ] Tidak ada data pribadi siswa atau API key.
 - [ ] Materi dan kunci jawaban ditelaah guru.
@@ -16,7 +16,8 @@
 
 ## Setelah online
 - [ ] Beranda dapat dibuka.
-- [ ] Semua tab berfungsi.
+- [ ] Navigasi Home, Pre-test, Ruang Baca, Analisis, Mini Games, Post-test, dan Hasil Belajar berfungsi.
+- [ ] Tombol kembali dari halaman dan permainan berfungsi.
 - [ ] Kuis dapat diperiksa.
 - [ ] Teks Arab terbaca di desktop dan ponsel.
 - [ ] Domain website dicatat.

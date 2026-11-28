@@ -68,3 +68,22 @@ body{background:radial-gradient(ellipse at 15% 8%,#e5edcf 0,transparent 34%),lin
 @keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
 @media(max-width:850px){.game-launch-grid{grid-template-columns:1fr}.game-launcher{min-height:130px}.game-card-full .game-task{grid-template-columns:1fr}.game-forest-decor{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.game-launcher,.launcher-emoji,.game-mascot,.floating-star,.game-forest-decor span{animation:none!important;transition:none!important}}
+
+
+/* ArabPride multi-page navigation */
+.topbar{height:auto;min-height:76px;gap:18px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.site-nav{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1;flex-wrap:wrap}
+.site-nav-link{appearance:none;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:999px;padding:9px 12px;font:700 12px/1.2 inherit;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.site-nav-link:hover{background:#edf1df;border-color:#dce5ce}
+.site-nav-link.active{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 4px 12px #55764c25}
+#learning>.section-heading[hidden],.tabs[hidden]{display:none!important}
+.home-page{background:transparent;border:0;box-shadow:none;padding:0}
+.home-page.active{display:block}
+.home-page .hero{margin-top:26px}
+.panel.page-enter{animation:pageFadeIn .28s ease both}
+.page-back{justify-content:flex-start;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.page-back .secondary{background:#fffdf8}
+@keyframes pageFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.topbar{align-items:flex-start}.site-nav{order:3;flex-basis:100%;justify-content:flex-start}.site-nav-link{padding:9px 11px}}
+@media(max-width:560px){.topbar{padding:12px 16px;gap:10px}.brand-mark{width:38px;height:38px}.level{margin-left:auto}.site-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.site-nav-link{text-align:center;font-size:11px;padding:10px 7px;border:1px solid var(--line);background:#fffdf8}.site-nav-link.active{background:var(--green)}main{padding:0 14px}.home-page .hero{padding:38px 20px;margin:16px 0 22px}.page-back{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.panel.page-enter{animation:none}.site-nav-link{transition:none}}

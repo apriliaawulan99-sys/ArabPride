@@ -27,7 +27,7 @@ Jangan unggah ZIP sebagai satu file saja. Ekstrak dahulu.
 5. Klik **Create repository**.
 6. Pada halaman repository, pilih **uploading an existing file**.
 7. Buka folder hasil ekstrak, pilih semua isi folder proyek (termasuk folder `public` dan `vercel.json`), lalu seret ke area unggah GitHub.
-8. Pastikan file terlihat sebagai `public/index.html`, `public/style.css`, `public/app.js`, dan `vercel.json`, bukan berada dalam folder bertingkat yang keliru.
+8. Pastikan file terlihat sebagai `public/index.html`, `public/style.css`, `public/app.js`, `public/extra.js`, `public/enhancements.js`, dan `vercel.json`, bukan berada dalam folder bertingkat yang keliru.
 9. Isi pesan commit, misalnya `Menambahkan prototipe awal ArabPride`, lalu klik **Commit changes**.
 
 ## C. Menghubungkan repository ke Vercel
@@ -50,7 +50,7 @@ File `vercel.json` mengatur direktori `public` sebagai direktori statis. Jika pe
 
 ## D. Menguji website
 1. Pastikan beranda menampilkan ArabPride.
-2. Coba tab Ruang Baca, Materi Nahwu-Sharaf, dan Asesmen Lanjutan.
+2. Coba navigasi Home, Pre-test, Ruang Baca, Analisis Nahwu-Sharaf, Mini Games, Post-test, dan Hasil Belajar.
 3. Isi kuis dan klik Periksa jawaban.
 4. Periksa teks Arab di laptop dan ponsel.
 5. Pastikan tidak ada bagian yang terpotong.
