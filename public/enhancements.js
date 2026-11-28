@@ -103,7 +103,7 @@
       const card=make('article','game-card',`<span class="number">PERMAINAN 0${gi+1} · 15 SOAL</span><h4>${g.name}</h4><p>${g.desc}</p><div class="game-task"></div>`);const task=$('.game-task',card);
       if(g.type==='puzzle'){
         puzzleData.forEach((it,i)=>{const q=make('div','game-question');q.append(make('h5','',`Soal ${i+1}`),make('p','arabic-prompt',`Susun kalimat berikut:`));const bank=make('div','puzzle-bank');const answer=make('div','puzzle-answer','<span class="muted">Ruang menyusun kata — pilih potongan di atas</span>');const feedback=make('div','game-feedback');const shuffled=[...it[1]].sort(()=>Math.random()-.5);const selected=[];
-          function draw(){bank.innerHTML='';answer.innerHTML='';shuffled.forEach((w,k)=>{if(selected.includes(k))return;const b=make('button','word-tile',w);b.type='button';b.onclick=()=>{selected.push(k);draw();};bank.append(b);});if(!selected.length)answer.innerHTML='<span class="muted">Ruang menyusun kata — pilih potongan di atas</span>';selected.forEach(k=>{const b=make('button','word-tile selected',shuffled[k]+' ×');b.type='button';b.title='Klik untuk mengembalikan kata';b.onclick=()=>{selected.splice(selected.indexOf(k),1);draw();};answer.append(b);});}
+          function draw(){bank.innerHTML='';answer.innerHTML='';shuffled.forEach((w,k)=>{if(selected.includes(k))return;const b=make('button','word-tile',w);b.type='button';b.onclick=()=>{selected.push(k);draw();};bank.append(b);});if(!selected.length)answer.innerHTML='<span class="muted">Ruang menyusun kata — pilih potongan di atas</span>';[...selected].reverse().forEach(k=>{const b=make('button','word-tile selected',shuffled[k]+' ×');b.type='button';b.title='Klik untuk mengembalikan kata';b.onclick=()=>{selected.splice(selected.indexOf(k),1);draw();};answer.append(b);});}
           draw();const actions=make('div','button-row');const check=make('button','secondary','Periksa susunan');const reset=make('button','secondary','Ulangi');check.type=reset.type='button';check.onclick=()=>{const val=selected.map(k=>shuffled[k]).join(' ');feedback.textContent=normalize(val)===normalize(it[0])?'Benar! Susunan kalimatmu tepat.':`Belum tepat. Perhatikan hubungan fi’il, fa’il, dan pelengkap kalimat.`;};reset.onclick=()=>{selected.length=0;feedback.textContent='';draw();};actions.append(check,reset);q.append(bank,make('b','','Ruang jawaban:'),answer,actions,feedback);task.append(q);
         });
         const keys=make('details','answer-keys');keys.append(make('summary','','Menu lain · Lihat kunci jawaban Sentence Puzzle'));puzzleData.forEach((it,i)=>keys.append(make('p','',`<b>${i+1}.</b> <span dir="rtl">${it[0]}</span><br><span class="muted">${it[2]}</span>`)));task.append(keys);
@@ -120,6 +120,33 @@
     // Rebuild missing destination panels defensively so a partial render cannot hide navigation.
     let games=$('#games');
     if(!games){games=make('section','panel');games.id='games';games.innerHTML='<div class="panel-title"><div><p class="eyebrow">BELAJAR SAMBIL BERMAIN</p><h3>Mini Games Nahwu-Sharaf</h3><p>Tiga permainan untuk menguji penerapan kaidah.</p></div><span class="pill">3 permainan</span></div><div id="game-list" class="game-grid"></div>';lesson.insertAdjacentElement('afterend',games);}
+    // Split each mini game into its own page, with a dedicated launcher hub.
+    const gameRoot=$('#game-list',games);
+    if(gameRoot && !$('#game-sentence-puzzle')){
+      const cards=[...gameRoot.querySelectorAll('.game-card')];
+      const hub=make('div','game-hub','<div class="game-forest-decor" aria-hidden="true"><span>✦</span><span>☁️</span><span>🍃</span><span>⭐</span></div><p class="game-hub-intro">Pilih satu permainan untuk memulai petualangan kaidah Bahasa Arabmu.</p><div class="game-launch-grid"></div>');
+      const launchGrid=$('.game-launch-grid',hub);
+      const configs=[
+        {id:'game-sentence-puzzle',title:'Sentence Puzzle',emoji:'🧩',sub:'Susun potongan kata menjadi kalimat Arab yang benar.',help:'Pilih potongan kata satu per satu. Kata yang dipilih akan masuk ke ruang jawaban dari kanan ke kiri. Ketuk kembali potongan di ruang jawaban jika ingin mengembalikannya. Setelah selesai, tekan Periksa susunan.'},
+        {id:'game-word-type',title:'Tebak Jenis Kata',emoji:'🔎',sub:'Kenali fungsi kata melalui konteks kalimat.',help:'Baca kalimat Arab dan perhatikan kata yang ditandai. Pilih fungsi nahwu yang paling tepat, lalu tekan Periksa jawaban untuk melihat pembahasan.'},
+        {id:'game-sarf-detective',title:'Deteksi Sharaf',emoji:'🌱',sub:'Temukan akar kata, wazan, dan bentuk turunannya.',help:'Amati kata yang ditampilkan. Pilih kombinasi akar kata dan wazan atau bentuk kata yang sesuai, lalu periksa jawaban untuk membaca alasannya.'}
+      ];
+      cards.forEach((card,i)=>{
+        const c=configs[i]; if(!c)return;
+        const page=make('section','panel game-page');page.id=c.id;
+        page.append(make('div','game-page-heading',`<span class="game-mascot">${c.emoji}</span><div><p class="eyebrow">PETUALANGAN 0${i+1}</p><h3>${c.title}</h3><p>${c.sub}</p></div><span class="floating-star">✦</span>`));
+        const guide=make('details','game-guide',`<summary>💡 Petunjuk permainan <span>＋</span></summary><p>${c.help}</p>`);page.append(guide);
+        const progress=make('div','game-progress',`<span>🌼 Tantangan ${i+1} dari 3</span><span>Semangat belajar!</span>`);page.append(progress);
+        card.classList.add('game-card-full');page.append(card);
+        const back=make('div','button-row game-nav-actions');
+        const backBtn=make('button','secondary','← Kembali ke pilihan games');backBtn.type='button';backBtn.dataset.goto='games';
+        back.append(backBtn);page.append(back);
+        games.insertAdjacentElement('afterend',page);
+        const launcher=make('button','game-launcher',`<span class="launcher-emoji">${c.emoji}</span><span class="launcher-copy"><b>${c.title}</b><small>${c.sub}</small><em>Mulai bermain →</em></span><span class="launcher-sparkle">✧</span>`);launcher.type='button';launcher.dataset.goto=c.id;launchGrid.append(launcher);
+      });
+      gameRoot.remove();games.append(hub);
+      const note=make('div','game-footer-note','🌟 Selesaikan tantangan dengan teliti. Kamu bisa membuka petunjuk kapan saja selama bermain.');games.append(note);
+    }
     let report=$('#report');
     if(!report){report=make('section','panel','<div class="panel-title"><div><p class="eyebrow">REFLEKSI BELAJAR</p><h3>Perkembangan Belajarmu</h3><p>Bandingkan hasil pre-test dan post-test.</p></div></div><div id="progress-report" class="quiz-intro">Kerjakan kedua asesmen untuk melihat perbandingan hasil.</div>');report.id='report';games.insertAdjacentElement('afterend',report);}
     // Move pre-test to the first position and split post-test into its own final assessment panel.
@@ -129,9 +156,9 @@
     const switcher=$('.assessment-switch',assessment);if(switcher)switcher.remove();const postTab=$('#post-area');if(postTab)postTab.hidden=false;
     const h=assessment.querySelector('.panel-title h3');if(h)h.textContent='Pre-test · 30 soal';const desc=assessment.querySelector('.panel-title p:last-child');if(desc)desc.textContent='Asesmen awal sebelum membaca dan mempelajari analisis nahwu-sharaf.';
     const oldNote=assessment.querySelector('.note');if(oldNote)oldNote.textContent='Kerjakan sebelum membuka ruang baca. Soal menilai kemampuan mengenali fungsi kata dan hubungan antarkata dalam konteks.';
-    const buttons=[['assessment','01 · Pre-test'],['reading','02 · Ruang Baca'],['lesson','03 · Analisis'],['games','04 · Mini Games'],['post-assessment','05 · Post-test'],['report','06 · Hasil Belajar']];nav.innerHTML='';buttons.forEach(([id,label],i)=>{const b=make('button','tab'+(i===0?' active':''),label);b.type='button';b.dataset.panel=id;b.addEventListener('click',()=>show(id));nav.append(b);});
+    const buttons=[['assessment','01 · Pre-test'],['reading','02 · Ruang Baca'],['lesson','03 · Analisis'],['games','04 · Pilihan Games'],['post-assessment','05 · Post-test'],['report','06 · Hasil Belajar']];nav.innerHTML='';buttons.forEach(([id,label],i)=>{const b=make('button','tab'+(i===0?' active':''),label);b.type='button';b.dataset.panel=id;b.addEventListener('click',()=>show(id));nav.append(b);});
     assessment.parentElement.insertBefore(assessment,reading);
-    function show(id){$$('.panel',learning).forEach(p=>{p.classList.toggle('active',p.id===id);if(p.id===id){p.classList.remove('page-enter');void p.offsetWidth;p.classList.add('page-enter');}});$$('.tab',nav).forEach(b=>b.classList.toggle('active',b.dataset.panel===id));if(id==='post-assessment'&&window.preScore===undefined){const note=$('#post-assessment .quiz-intro');if(note)note.textContent='Kamu dapat melihat post-test, tetapi sebaiknya kerjakan pre-test terlebih dahulu agar hasil perkembangan dapat dibandingkan.';}}
+    function show(id){$$('.panel',learning).forEach(p=>{p.classList.toggle('active',p.id===id);if(p.id===id){p.classList.remove('page-enter');void p.offsetWidth;p.classList.add('page-enter');}});$$('.tab',nav).forEach(b=>b.classList.toggle('active',b.dataset.panel===id || (id.startsWith('game-')&&b.dataset.panel==='games')));if(id==='post-assessment'&&window.preScore===undefined){const note=$('#post-assessment .quiz-intro');if(note)note.textContent='Kamu dapat melihat post-test, tetapi sebaiknya kerjakan pre-test terlebih dahulu agar hasil perkembangan dapat dibandingkan.';}}
     $$('[data-goto]',learning).forEach(b=>{b.onclick=()=>show(b.dataset.goto);});
     // Existing game navigation now routes to the complete game panel.
     const lessonBtn=$('#lesson [data-goto="assessment"]');if(lessonBtn){lessonBtn.dataset.goto='games';lessonBtn.textContent='Lanjut ke mini games →';}
