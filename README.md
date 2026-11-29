@@ -1,32 +1,66 @@
-# ArabPride — Starter Website (GitHub + Vercel)
+# ArabPride 2.1 — Home-first Arabic Learning Platform
 
-Paket ini berisi prototipe awal ArabPride dan panduan publikasi melalui GitHub dan Vercel.
+ArabPride 2.0 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Seluruh materi inti dan mekanisme asesmen/permainan lama dipertahankan, lalu ditambahkan navigasi halaman berbasis Home sebagai pusat akses dan enam area belajar baru. Menu fitur tidak lagi memenuhi bagian atas setiap halaman; siswa memilih fitur dari kartu akses di Home, lalu masuk ke tampilan khusus fitur tersebut.
 
-## Isi paket
-- `public/index.html` — halaman dan konten belajar.
-- `public/style.css` — desain responsif.
-- `public/app.js` — skrip kuis lama yang dipertahankan untuk kompatibilitas.
-- `public/extra.js` — materi tambahan, pre-test/post-test, tiga mini games, dan hasil belajar.
-- `public/enhancements.js` — audio bacaan, analisis tambahan, serta navigasi halaman ArabPride.
+## Struktur proyek
+- `public/index.html` — struktur halaman dan materi inti ArabPride.
+- `public/style.css` — desain pastel, responsif, dan komponen UI.
+- `public/app.js` — skrip navigasi/kuis lama (dipertahankan sebagai bagian sumber).
+- `public/extra.js` — materi bacaan tambahan, Pre-test/Post-test, dan data Mini Games lama.
+- `public/enhancements.js` — audio bacaan, analisis teks tambahan, pemisahan halaman tiga Mini Games, dan alur asesmen lama.
+- `public/arabpride-v2.js` — Home feature hub, navigasi halaman, Kamus Mini, Laboratorium Nahwu-Sharaf, Listening Corner, Writing Studio, Reading Challenge, dan Dashboard progres.
 - `vercel.json` — konfigurasi situs statis.
-- `PANDUAN_GITHUB_VERCEL.md` — petunjuk lengkap.
-- `CHECKLIST_DEPLOY.md` — checklist publikasi.
 
-## Pratinjau
-Buka `public/index.html` di browser. Untuk server lokal, pasang Node.js lalu jalankan `npx serve public` dari folder proyek.
+## Pola navigasi
+- Home menjadi halaman pembuka sekaligus pusat akses seluruh fitur.
+- Kartu fitur dikelompokkan menjadi Mulai Belajar, Latih Keterampilan, dan Evaluasi Perkembangan.
+- Tidak ada deretan panel/menu fitur yang menempel di bagian atas halaman.
+- Saat membuka fitur, tersedia tombol Kembali dan Beranda.
+- Logo ArabPride di header dapat digunakan untuk kembali ke Home.
 
-## Batasan prototipe
-Navigasi, materi, dan kuis pilihan ganda berjalan di browser. Login, database, penyimpanan progres, rekaman audio, speech-to-text, dan panel guru belum dibuat. Jangan masukkan data pribadi siswa. Validasi materi dan kunci jawaban bersama guru/ahli bahasa Arab sebelum digunakan.
+## Halaman dan fitur
+- Home
+- Pre-test
+- Ruang Baca (materi lama)
+- Kamus Mini
+- Analisis Nahwu-Sharaf (analisis lama)
+- Laboratorium Nahwu-Sharaf (latihan tambahan)
+- Listening Corner
+- Writing Studio
+- Reading Challenge
+- Mini Games (Sentence Puzzle, Tebak Jenis Kata, Deteksi Sharaf)
+- Post-test
+- Hasil Belajar
 
-## Pembaruan alur dan interaksi
-- Pre-test tampil pertama sebelum Ruang Baca; Post-test menjadi sesi kelima setelah Mini Games.
-- Audio bacaan menggunakan Speech Synthesis browser dengan locale Arab Saudi (ar-SA); ketersediaan suara bergantung pada perangkat/browser.
-- Mini Games terdiri dari 3 permainan dengan 10 soal masing-masing. Sentence Puzzle menyediakan bank potongan kata, ruang susun, pemeriksaan, dan menu kunci jawaban terpisah.
-- Analisis teks tambahan 04–07 disusun per kalimat dan mencantumkan analisis setiap kata yang tersedia dalam data teks.
+## Penyimpanan progres
+Progres Kamus Mini, latihan baru, dan nilai asesmen disimpan di `localStorage` browser. Data hanya tersimpan pada browser/perangkat yang digunakan dan tidak tersinkronisasi ke perangkat lain. Tombol **Hapus progres lokal** tersedia di Dashboard.
 
+## Audio dan validasi materi
+Audio menggunakan Speech Synthesis/Text-to-Speech Arab yang tersedia di perangkat. Kualitas suara dan pelafalan bergantung pada browser/perangkat; audio ini bukan rekaman penutur yang telah ditashih. Materi, contoh, dan kunci jawaban tambahan perlu ditelaah guru/ahli bahasa Arab sebelum digunakan sebagai penilaian formal.
 
-Pembaruan: 15 soal pada masing-masing dari 3 mini games; pre-test dan post-test masing-masing 30 soal. Audio memakai text-to-speech Arab pada perangkat dengan laju diperlambat. Pelafalan TTS berbeda menurut suara/perangkat dan tidak dapat dijamin sebagai rekaman qari/penutur yang tervalidasi; untuk akurasi mutlak gunakan rekaman audio Arab berharakat yang telah diperiksa ahli.
+## Menjalankan secara lokal
+Dari folder proyek, jalankan:
 
+```bash
+npx serve public
+```
 
-## Navigasi versi revisi
-Home kini menjadi halaman pembuka tersendiri. Navigasi utama selalu tersedia untuk membuka Home, Pre-test, Ruang Baca, Analisis Nahwu-Sharaf, Mini Games, Post-test, dan Hasil Belajar. Setiap bagian ditampilkan sebagai halaman/tampilan terpisah; halaman permainan individual juga memiliki tombol kembali. Seluruh konten belajar dan tiga permainan yang sudah tersedia dipertahankan.
+Lalu buka alamat lokal yang ditampilkan. Alternatifnya, buka `public/index.html` langsung di browser (beberapa fitur audio bergantung pada dukungan browser).
+
+## Deploy ke Vercel
+1. Unggah seluruh isi folder proyek ke repository GitHub.
+2. Impor repository di Vercel.
+3. Pilih Framework Preset `Other`.
+4. Root Directory: `./`.
+5. Output Directory: `public`.
+6. Build Command dapat dikosongkan karena proyek berupa situs statis.
+7. Deploy.
+
+Baca `PANDUAN_GITHUB_VERCEL.md` untuk langkah lebih rinci.
+
+## Batasan versi ini
+- Tidak ada akun/login atau sinkronisasi database.
+- Progres tersimpan lokal di browser.
+- Listening menggunakan TTS perangkat, bukan rekaman audio studio.
+- Pemeriksaan Writing Studio masih berbasis pola latihan sederhana, bukan penilaian bahasa alami/AI.
+- Konten dan kunci jawaban tambahan perlu validasi ahli sebelum dipakai sebagai asesmen resmi.

@@ -1,32 +1,46 @@
-# Checklist Publikasi ArabPride
+# Checklist Publikasi ArabPride 2.0
 
 ## Sebelum unggah
-- [ ] ZIP sudah diekstrak.
-- [ ] `public` berisi `index.html`, `style.css`, `app.js`, `extra.js`, dan `enhancements.js`.
+- [ ] ZIP diekstrak.
+- [ ] Folder `public` berisi `index.html`, `style.css`, `extra.js`, `enhancements.js`, dan `arabpride-v2.js`.
 - [ ] `vercel.json` berada di folder utama.
-- [ ] Tidak ada data pribadi siswa atau API key.
-- [ ] Materi dan kunci jawaban ditelaah guru.
+- [ ] Tidak ada API key atau data pribadi siswa.
+- [ ] Materi/kunci jawaban tambahan ditelaah guru bahasa Arab.
 
-## Vercel
-- [ ] Login dengan GitHub.
-- [ ] Repository yang benar diimpor.
-- [ ] Root Directory adalah folder utama.
-- [ ] Output Directory `public` jika diminta.
+## Konfigurasi Vercel
+- [ ] Repository GitHub yang benar diimpor.
+- [ ] Framework Preset: `Other`.
+- [ ] Root Directory: `./`.
+- [ ] Output Directory: `public`.
+- [ ] Build Command kosong/tidak diperlukan.
 - [ ] Deployment berstatus Ready.
 
-## Setelah online
-- [ ] Beranda dapat dibuka.
-- [ ] Navigasi Home, Pre-test, Ruang Baca, Analisis, Mini Games, Post-test, dan Hasil Belajar berfungsi.
-- [ ] Tombol kembali dari halaman dan permainan berfungsi.
-- [ ] Kuis dapat diperiksa.
-- [ ] Teks Arab terbaca di desktop dan ponsel.
-- [ ] Domain website dicatat.
+## Pengujian setelah deploy
+- [ ] Home tampil sebagai halaman pembuka.
+- [ ] Navigasi Home, Pre-test, Ruang Baca, Kamus Mini, Analisis, Laboratorium, Listening, Writing, Reading Challenge, Mini Games, Post-test, dan Hasil Belajar berfungsi.
+- [ ] Tombol kembali dan Home berfungsi.
+- [ ] Seluruh bacaan dan analisis lama tersedia.
+- [ ] Pre-test dan Post-test masing-masing 30 soal.
+- [ ] Tiga Mini Games lama dapat dimainkan.
+- [ ] Pencarian dan favorit Kamus Mini berfungsi.
+- [ ] Latihan Laboratorium menampilkan koreksi.
+- [ ] Audio Listening dan bacaan dapat diputar bila browser mendukung TTS.
+- [ ] Latihan Writing menampilkan umpan balik.
+- [ ] Reading Challenge dapat memuat bacaan dan memeriksa jawaban.
+- [ ] Dashboard menampilkan nilai dan progres yang tersimpan.
+- [ ] Progres tetap ada setelah halaman dimuat ulang pada browser yang sama.
+- [ ] Tampilan diuji di laptop dan HP.
 
-## Sebelum dipakai siswa
-- [ ] Guru memvalidasi materi.
-- [ ] Kebijakan privasi ditetapkan.
-- [ ] Audio memiliki izin penggunaan.
-- [ ] Fitur yang belum tersedia tidak diklaim sudah aktif.
+## Catatan penggunaan
+- Progres `localStorage` hanya ada di browser/perangkat tersebut; bukan database atau akun.
+- TTS berbeda kualitasnya menurut perangkat dan bukan rekaman penutur yang telah ditashih.
+- Pemeriksaan Writing masih berupa latihan pola sederhana.
+- Validasi materi dan kunci jawaban oleh guru/ahli tetap diperlukan sebelum asesmen formal.
 
 
-Pembaruan: 15 soal pada masing-masing dari 3 mini games; pre-test dan post-test masing-masing 30 soal. Audio memakai text-to-speech Arab pada perangkat dengan laju diperlambat. Pelafalan TTS berbeda menurut suara/perangkat dan tidak dapat dijamin sebagai rekaman qari/penutur yang tervalidasi; untuk akurasi mutlak gunakan rekaman audio Arab berharakat yang telah diperiksa ahli.
+## Pemeriksaan navigasi Home-first (ArabPride 2.1)
+- [x] Menu fitur tidak ditampilkan sebagai panel navigasi di bagian atas halaman.
+- [x] Home menjadi pusat akses melalui kartu fitur yang dikelompokkan.
+- [x] Kartu Home membuka tampilan fitur tersendiri.
+- [x] Tombol Kembali dan Beranda tersedia pada halaman fitur.
+- [x] Logo header mengarah kembali ke Home.

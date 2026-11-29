@@ -10,7 +10,9 @@ ArabPride_GitHub_Vercel_Starter/
 ├── public/
 │   ├── index.html
 │   ├── style.css
-│   └── app.js
+│   ├── extra.js
+│   ├── enhancements.js
+│   └── arabpride-v2.js
 ├── vercel.json
 ├── README.md
 ├── PANDUAN_GITHUB_VERCEL.md
@@ -27,7 +29,7 @@ Jangan unggah ZIP sebagai satu file saja. Ekstrak dahulu.
 5. Klik **Create repository**.
 6. Pada halaman repository, pilih **uploading an existing file**.
 7. Buka folder hasil ekstrak, pilih semua isi folder proyek (termasuk folder `public` dan `vercel.json`), lalu seret ke area unggah GitHub.
-8. Pastikan file terlihat sebagai `public/index.html`, `public/style.css`, `public/app.js`, `public/extra.js`, `public/enhancements.js`, dan `vercel.json`, bukan berada dalam folder bertingkat yang keliru.
+8. Pastikan file terlihat sebagai `public/index.html`, `public/style.css`, `public/extra.js`, `public/enhancements.js`, `public/arabpride-v2.js`, dan `vercel.json`, bukan berada dalam folder bertingkat yang keliru.
 9. Isi pesan commit, misalnya `Menambahkan prototipe awal ArabPride`, lalu klik **Commit changes**.
 
 ## C. Menghubungkan repository ke Vercel
@@ -50,7 +52,7 @@ File `vercel.json` mengatur direktori `public` sebagai direktori statis. Jika pe
 
 ## D. Menguji website
 1. Pastikan beranda menampilkan ArabPride.
-2. Coba navigasi Home, Pre-test, Ruang Baca, Analisis Nahwu-Sharaf, Mini Games, Post-test, dan Hasil Belajar.
+2. Coba seluruh menu: Home, Pre-test, Ruang Baca, Kamus Mini, Analisis Nahwu-Sharaf, Laboratorium, Listening Corner, Writing Studio, Reading Challenge, Mini Games, Post-test, dan Hasil Belajar.
 3. Isi kuis dan klik Periksa jawaban.
 4. Periksa teks Arab di laptop dan ponsel.
 5. Pastikan tidak ada bagian yang terpotong.
@@ -84,3 +86,11 @@ Jangan mengunggah nama lengkap, rekaman, nilai pribadi, API key, atau data sensi
 
 
 Pembaruan: 15 soal pada masing-masing dari 3 mini games; pre-test dan post-test masing-masing 30 soal. Audio memakai text-to-speech Arab pada perangkat dengan laju diperlambat. Pelafalan TTS berbeda menurut suara/perangkat dan tidak dapat dijamin sebagai rekaman qari/penutur yang tervalidasi; untuk akurasi mutlak gunakan rekaman audio Arab berharakat yang telah diperiksa ahli.
+
+
+## Catatan ArabPride 2.0
+- Home dan setiap menu pembelajaran ditampilkan sebagai tampilan/halaman terpisah melalui navigasi utama.
+- Kamus Mini, Laboratorium Nahwu-Sharaf, Listening Corner, Writing Studio, Reading Challenge, dan Dashboard ditambahkan tanpa menghapus materi lama.
+- Progres tersimpan lokal pada browser. Tidak tersedia login atau database cloud.
+- Audio memakai Speech Synthesis perangkat; kualitas suara bergantung pada browser.
+- Pemeriksaan Writing adalah pemeriksaan pola latihan dasar, bukan penilaian bahasa alami.
