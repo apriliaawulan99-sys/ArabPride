@@ -102,3 +102,22 @@ body{background:radial-gradient(ellipse at 15% 8%,#e5edcf 0,transparent 34%),lin
 @media(max-width:850px){.home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.home-hub{padding:18px 15px 38px}.home-hub-heading{padding:19px;border-radius:16px}.home-feature-grid{grid-template-columns:1fr;gap:10px}.home-feature-card{min-height:unset;padding:15px}.v2-page-controls{padding:0 15px;gap:8px}.v2-page-controls .secondary{padding:9px 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.home-feature-card{transition:none!important}}
+
+/* ArabPride 2.2: Home is a dedicated launch screen, not a long landing page. */
+.home-screen{max-width:1120px;margin:20px auto 12px;padding:22px 26px 14px;min-height:calc(100svh - 112px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.home-screen-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 23px;border:1px solid #e2e8d9;border-radius:20px;background:linear-gradient(120deg,#f3f7ed 0%,#fff9ed 100%)}
+.home-screen-head .eyebrow{margin-bottom:7px}.home-screen-head h1{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:0 0 7px;color:var(--ink)}.home-screen-head h1 em{font-family:Georgia,serif;color:var(--green);font-weight:600}.home-screen-head p:last-child{margin:0;color:var(--muted);font-size:13px;line-height:1.5;max-width:650px}
+.home-screen-arabic{flex:0 0 auto;color:#617d4f;font:clamp(24px,4vw,40px) "Traditional Arabic","Noto Naskh Arabic",serif;padding:10px 16px;border-radius:14px;background:#e9efdf}
+.home-button-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-menu-button{min-width:0;min-height:92px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:14px;text-align:left;border:1px solid #e2e6d9;border-radius:15px;background:#fffefa;color:var(--ink);font:inherit;font-weight:750;font-size:14px;line-height:1.35;cursor:pointer;box-shadow:0 5px 16px #46553b0a;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.home-menu-button:hover{transform:translateY(-2px);border-color:#b9c9ac;box-shadow:0 9px 20px #46553b16}.home-menu-button:focus-visible{outline:3px solid #b7cda5;outline-offset:3px}
+.home-menu-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:#edf3e7;font-size:23px}
+.home-screen-foot{text-align:center;color:var(--muted);font-size:11px;letter-spacing:1.5px;margin:0}
+.v2-page-controls{position:sticky;top:0;z-index:10;background:#f8f7efed;backdrop-filter:blur(10px);padding-top:10px;padding-bottom:10px;border-bottom:1px solid #e8e2d3}
+body:has(.home-screen:not([hidden])){overflow-x:hidden}
+@media(max-width:760px){.home-screen{min-height:calc(100svh - 110px);padding:12px 14px 8px;margin:6px auto;gap:13px}.home-screen-head{padding:14px 15px}.home-screen-arabic{display:none}.home-button-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.home-menu-button{min-height:76px;flex-direction:column;justify-content:center;gap:6px;padding:8px 5px;text-align:center;font-size:11px}.home-menu-icon{width:34px;height:34px;flex-basis:34px;border-radius:10px;font-size:19px}.home-screen-foot{font-size:9px}}
+@media(max-width:380px){.home-screen-head h1{font-size:22px}.home-screen-head p:last-child{font-size:11px}.home-menu-button{font-size:10px;min-height:70px}}
+@media(prefers-reduced-motion:reduce){.home-menu-button{transition:none!important}}
+/* Respect hidden state even for components that define their own display mode. */
+[hidden]{display:none!important}
+@media(max-width:380px){.home-screen{padding:8px 12px 5px;margin:4px auto;gap:8px;min-height:calc(100svh - 120px)}.home-screen-head{padding:10px 12px}.home-button-grid{gap:6px}.home-menu-button{min-height:62px;padding:5px 3px;gap:4px;font-size:9px}.home-menu-icon{width:28px;height:28px;flex-basis:28px;font-size:16px}}

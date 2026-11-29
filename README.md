@@ -1,6 +1,6 @@
-# ArabPride 2.1 — Home-first Arabic Learning Platform
+# ArabPride 2.2 — Home Button Navigation
 
-ArabPride 2.0 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Seluruh materi inti dan mekanisme asesmen/permainan lama dipertahankan, lalu ditambahkan navigasi halaman berbasis Home sebagai pusat akses dan enam area belajar baru. Menu fitur tidak lagi memenuhi bagian atas setiap halaman; siswa memilih fitur dari kartu akses di Home, lalu masuk ke tampilan khusus fitur tersebut.
+ArabPride 2.2 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Seluruh materi inti dan mekanisme asesmen/permainan lama dipertahankan, lalu ditambahkan navigasi halaman berbasis Home sebagai pusat akses dan enam area belajar baru. Menu fitur tidak lagi memenuhi bagian atas setiap halaman; siswa memilih fitur dari kartu akses di Home, lalu masuk ke tampilan khusus fitur tersebut.
 
 ## Struktur proyek
 - `public/index.html` — struktur halaman dan materi inti ArabPride.
@@ -13,9 +13,9 @@ ArabPride 2.0 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Se
 
 ## Pola navigasi
 - Home menjadi halaman pembuka sekaligus pusat akses seluruh fitur.
-- Kartu fitur dikelompokkan menjadi Mulai Belajar, Latih Keterampilan, dan Evaluasi Perkembangan.
-- Tidak ada deretan panel/menu fitur yang menempel di bagian atas halaman.
-- Saat membuka fitur, tersedia tombol Kembali dan Beranda.
+- Home menampilkan tombol fitur dalam satu kisi ringkas; tombol membuka satu tampilan fitur tersendiri.
+- Tidak ada panel fitur panjang yang ditumpuk di bawah Home dan tidak ada menu fitur berjajar di bagian atas.
+- Saat membuka fitur, layar Home disembunyikan dan hanya panel fitur yang dipilih ditampilkan; tersedia tombol Kembali dan Beranda. Perpindahan fitur mengembalikan posisi tampilan ke bagian atas, bukan menggulir ke bagian bawah halaman.
 - Logo ArabPride di header dapat digunakan untuk kembali ke Home.
 
 ## Halaman dan fitur

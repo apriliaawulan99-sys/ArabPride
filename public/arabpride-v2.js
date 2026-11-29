@@ -1,4 +1,4 @@
-/* ArabPride 2.0 — navigasi halaman dan fitur belajar tambahan.
+/* ArabPride 2.2 — Home sebagai layar utama, tombol membuka halaman fitur terpisah.
    Seluruh konten inti tetap dirender oleh app.js/extra.js/enhancements.js. */
 (()=>{
  'use strict';
@@ -20,27 +20,13 @@
   $('#learning').insertAdjacentElement('beforebegin',controls);
  }
  function addHomeHub(){
-  const hub=document.createElement('section');hub.id='home-hub';hub.className='home-hub';
-  const groups=[
-   {title:'Mulai belajar',desc:'Kenali materi dan bangun dasar bahasa Arab.',items:[
-    ['assessment','📝','Pre-test','Ukur kemampuan awalmu sebelum belajar.'],
-    ['reading','📖','Ruang Baca','Pelajari teks Arab dan terjemahannya.'],
-    ['dictionary','📚','Kamus Mini','Cari kosakata Arab dan pahami penggunaannya.'],
-    ['lesson','🔎','Analisis Nahwu-Sharaf','Pelajari analisis dari materi bacaan.'],
-    ['laboratory','🧪','Laboratorium Nahwu-Sharaf','Latihan jenis kata, fungsi nahwu, dan sharaf.']
-   ]},
-   {title:'Latih keterampilan',desc:'Praktikkan bahasa Arab dengan berbagai cara.',items:[
-    ['listening','🎧','Listening Corner','Dengarkan kalimat dan pahami maknanya.'],
-    ['writing','✍️','Writing Studio','Latihan menyusun dan menulis kalimat.'],
-    ['reading-challenge','🌿','Reading Challenge','Uji pemahaman melalui tantangan membaca.'],
-    ['games','🎮','Mini Games','Belajar sambil bermain tiga permainan.']
-   ]},
-   {title:'Evaluasi perkembangan',desc:'Lihat hasil dan perkembangan belajarmu.',items:[
-    ['post-assessment','🏁','Post-test','Ukur kembali kemampuan setelah belajar.'],
-    ['report','📊','Dashboard Perkembangan','Pantau aktivitas dan hasil belajarmu.']
-   ]}
+  const hub=document.createElement('section');hub.id='home-hub';hub.className='home-hub home-screen';
+  const items=[
+   ['assessment','📝','Pre-test'],['reading','📖','Ruang Baca'],['dictionary','📚','Kamus Mini'],['lesson','🔎','Analisis Nahwu-Sharaf'],
+   ['laboratory','🧪','Laboratorium Nahwu-Sharaf'],['listening','🎧','Listening Corner'],['writing','✍️','Writing Studio'],['reading-challenge','🌿','Reading Challenge'],
+   ['games','🎮','Mini Games'],['post-assessment','🏁','Post-test'],['report','📊','Dashboard Perkembangan']
   ];
-  hub.innerHTML=`<div class="home-hub-heading"><p class="eyebrow">PUSAT AKSES ARABPRIDE</p><h2>Mau belajar apa hari ini?</h2><p>Pilih fitur di bawah untuk membuka ruang belajar tersendiri. Kamu bisa kembali ke Home kapan saja.</p></div>${groups.map(g=>`<section class="home-group"><div class="home-group-heading"><h3>${g.title}</h3><p>${g.desc}</p></div><div class="home-feature-grid">${g.items.map(([id,icon,title,desc])=>`<button type="button" class="home-feature-card" data-route="${id}"><span class="home-feature-icon" aria-hidden="true">${icon}</span><span class="home-feature-copy"><b>${title}</b><small>${desc}</small><em>Buka fitur →</em></span></button>`).join('')}</div></section>`).join('')}`;
+  hub.innerHTML=`<div class="home-screen-head"><div><p class="eyebrow">PUSAT AKSES PEMBELAJARAN</p><h1>Selamat datang di <em>ArabPride</em></h1><p>Pilih tombol fitur untuk membuka ruang belajar. Gunakan Beranda untuk kembali ke sini kapan saja.</p></div><div class="home-screen-arabic" lang="ar" dir="rtl">تَعَلَّمِ الْعَرَبِيَّةَ</div></div><div class="home-button-grid" aria-label="Menu utama ArabPride">${items.map(([id,icon,title],i)=>`<button type="button" class="home-menu-button" data-route="${id}"><span class="home-menu-icon" aria-hidden="true">${icon}</span><span>${title}</span></button>`).join('')}</div><p class="home-screen-foot">Belajar • Berlatih • Berkembang</p>`;
   $('.hero').insertAdjacentElement('afterend',hub);
  }
  function addFeatures(){
@@ -66,15 +52,17 @@
   if(!known.has(id))id='home';
   if(addHistory&&id!==currentRoute)routeStack.push(currentRoute);
   currentRoute=id;const home=id==='home';
-  $('.hero').hidden=!home;$('#home-hub').hidden=!home;$('#learning').hidden=home;$('.v2-page-controls').hidden=home;
+  // Home and each feature are mutually exclusive screens: navigation never scrolls to a section.
+  $('.hero').hidden=true;$('#home-hub').hidden=!home;$('#learning').hidden=home;$('.v2-page-controls').hidden=home;
+  const footer=$('footer');if(footer)footer.hidden=home;
   $$('.panel',$('#learning')).forEach(p=>p.classList.toggle('active',p.id===id));
   const label=newNav.find(x=>x[0]===id)?.[2]||(id.startsWith('game-')?'Mini Games':'Home');
   $('#v2-current').textContent=label;document.title=`${label} | ArabPride`;
   if(addHistory)history.pushState({route:id},'',id==='home'?'/':'#'+id);
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0,behavior:'instant'});
   if(id==='report')renderDashboard();if(id==='reading')mark('reading');
  }
- function init(){const learning=$('#learning');if(!learning)return;addNav();addHomeHub();addFeatures();const report=$('#report');if(report&&!$('#dashboard-content'))report.insertAdjacentHTML('beforeend','<div id="dashboard-content"></div>');const desc=$('.hero>div>p:not(.eyebrow)');if(desc)desc.textContent='Belajar bahasa Arab dari dasar: membaca, mendengar, memahami kaidah, menulis, dan berlatih dengan menyenangkan.';const lvl=$('.level');if(lvl)lvl.textContent='Pemula · Semua Usia';const cta=$('.hero .primary-link');if(cta){cta.href='#assessment';cta.dataset.route='assessment';cta.textContent='Mulai belajar →';}
+ function init(){const learning=$('#learning');if(!learning)return;addNav();addHomeHub();addFeatures();const report=$('#report');if(report&&!$('#dashboard-content'))report.insertAdjacentHTML('beforeend','<div id="dashboard-content"></div>');const lvl=$('.level');if(lvl)lvl.textContent='Pemula · Semua Usia';
   $('#learning .section-heading').hidden=true;$('#learning .tabs').hidden=true;
   document.addEventListener('click',e=>{const b=e.target.closest('[data-route]');if(b){e.preventDefault();route(b.dataset.route);}},true);document.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const target=b.dataset.goto;if(target==='games'&&currentRoute.startsWith('game-')){routeStack.pop();route('games',false);}else route(target);},true);$('#v2-back').onclick=()=>{const previous=routeStack.pop()||'home';route(previous,false);history.replaceState({route:previous},'',previous==='home'?'/':'#'+previous);};window.addEventListener('popstate',e=>route(e.state?.route||'home',false));
   // Persist score values generated by the original assessments without altering their content.

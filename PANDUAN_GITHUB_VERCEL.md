@@ -6,7 +6,7 @@ Paket ini memakai website statis HTML, CSS, dan JavaScript. GitHub menyimpan kod
 Siapkan akun di https://github.com/ dan https://vercel.com/. Ekstrak ZIP ke komputer. Pastikan struktur folder seperti berikut:
 
 ```text
-ArabPride_GitHub_Vercel_Starter/
+ArabPride_2.2/
 ├── public/
 │   ├── index.html
 │   ├── style.css
