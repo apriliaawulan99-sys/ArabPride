@@ -159,3 +159,7 @@ body:has(.home-screen:not([hidden])){overflow-x:hidden}
 /* Quote Al-Mujadalah pada halaman pertama */
 .hero .home-quote{grid-column:1/-1;max-width:none;margin:8px 0 0;width:100%}
 @media(max-width:720px){.hero .home-quote{padding:16px 18px}}
+
+/* Tombol kembali ke halaman pembuka di Home */
+.home-back-row{display:flex;justify-content:flex-start;margin:0 0 4px}
+.home-back-row .secondary{padding:9px 16px;font-size:.9rem}
