@@ -121,3 +121,37 @@ body:has(.home-screen:not([hidden])){overflow-x:hidden}
 /* Respect hidden state even for components that define their own display mode. */
 [hidden]{display:none!important}
 @media(max-width:380px){.home-screen{padding:8px 12px 5px;margin:4px auto;gap:8px;min-height:calc(100svh - 120px)}.home-screen-head{padding:10px 12px}.home-button-grid{gap:6px}.home-menu-button{min-height:62px;padding:5px 3px;gap:4px;font-size:9px}.home-menu-icon{width:28px;height:28px;flex-basis:28px;font-size:16px}}
+
+
+/* Inspirasi ayat pada halaman pusat fitur */
+.home-quote {
+  max-width: 900px;
+  margin: 28px auto 8px;
+  padding: 22px 26px;
+  border: 1px solid rgba(111, 139, 105, .28);
+  border-left: 4px solid #78936f;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .72);
+  color: #435344;
+}
+.home-quote-label {
+  margin: 0 0 10px;
+  color: #71876b;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.home-quote-text {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  font-weight: 600;
+}
+.home-quote-source {
+  margin: 10px 0 0;
+  color: #78847a;
+  font-size: .82rem;
+}
+.home-screen-arabic {
+  direction: rtl;
+}
