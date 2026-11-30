@@ -155,3 +155,7 @@ body:has(.home-screen:not([hidden])){overflow-x:hidden}
 .home-screen-arabic {
   direction: rtl;
 }
+
+/* Quote Al-Mujadalah pada halaman pertama */
+.hero .home-quote{grid-column:1/-1;max-width:none;margin:8px 0 0;width:100%}
+@media(max-width:720px){.hero .home-quote{padding:16px 18px}}

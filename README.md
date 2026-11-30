@@ -12,7 +12,8 @@ ArabPride 2.3 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Se
 - `vercel.json` — konfigurasi situs statis.
 
 ## Pola navigasi
-- Home menjadi halaman pembuka sekaligus pusat akses seluruh fitur.
+- Halaman pertama berisi sapaan, tombol **Mulai belajar**, dan quote QS. Al-Mujadalah ayat 11. Tombol tersebut membuka Home (pusat akses seluruh fitur).
+- Home menjadi pusat akses seluruh fitur.
 - Home menampilkan tombol fitur dalam satu kisi ringkas; tombol membuka satu tampilan fitur tersendiri.
 - Tidak ada panel fitur panjang yang ditumpuk di bawah Home dan tidak ada menu fitur berjajar di bagian atas.
 - Saat membuka fitur, layar Home disembunyikan dan hanya panel fitur yang dipilih ditampilkan; tersedia tombol Kembali dan Beranda. Perpindahan fitur mengembalikan posisi tampilan ke bagian atas, bukan menggulir ke bagian bawah halaman.
