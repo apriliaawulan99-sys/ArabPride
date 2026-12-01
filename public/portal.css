@@ -1,0 +1,78 @@
+/* ArabPride 2.5 — Portal Siswa & Guru (gaya tambahan; tidak mengubah gaya lama) */
+html.portal-locked header.topbar,html.portal-locked main,html.portal-locked footer{display:none!important}
+html.portal-open body{overflow:hidden}
+#portal-root{position:fixed;inset:0;z-index:2000;overflow:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse at 15% 8%,#e5edcf 0,transparent 36%),linear-gradient(180deg,#f8f0df,#fffaf0 50%,#f2ead8);display:flex;justify-content:center;align-items:flex-start;padding:28px 16px 40px}
+#portal-root[hidden]{display:none}
+.portal-shell{width:100%;max-width:560px;margin:auto;background:#fffdf8;border:1px solid var(--line);border-radius:22px;padding:30px 28px;box-shadow:0 18px 50px rgba(85,118,76,.14)}
+.portal-shell.portal-wide{max-width:1100px;margin:0 auto}
+.portal-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.portal-brand strong{display:block;letter-spacing:2px;font-size:15px;color:var(--ink)}
+.portal-brand small{display:block;font-size:11px;color:var(--muted)}
+.portal-title{font-size:clamp(26px,5vw,36px);line-height:1.15;letter-spacing:-1px;margin:6px 0 8px;color:var(--ink)}
+.portal-title em{font-family:Georgia,serif;color:var(--green);font-weight:500}
+.portal-sub{color:var(--muted);margin:0 0 20px}
+.portal-sub-s{color:var(--muted);margin:0 0 12px;font-size:.94rem}
+.portal-roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 16px}
+.portal-role{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:20px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.portal-role:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(85,118,76,.16);border-color:var(--green)}
+.portal-role strong{font-size:1.05rem}
+.portal-role small{color:var(--muted);line-height:1.5}
+.portal-role-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--mint);font-size:26px}
+.portal-note{color:var(--muted);font-size:.86rem;margin:14px 0 0}
+.portal-back{border:0;background:none;color:var(--green);font:inherit;font-weight:700;cursor:pointer;padding:4px 0;margin-bottom:6px}
+.portal-form{display:flex;flex-direction:column;gap:14px}
+.portal-form label{display:flex;flex-direction:column;gap:6px;font-weight:650;font-size:.95rem}
+.portal-form input,.portal-filters input,.portal-filters select,.portal-card textarea,.portal-card input[type=file]{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink);font:inherit;max-width:100%}
+.portal-opt{font-weight:400;color:var(--muted);font-size:.85rem}
+.portal-pass{display:flex;gap:8px}.portal-pass input{flex:1;min-width:0}
+.portal-eye{border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;cursor:pointer;font-size:18px}
+.portal-error{color:#a23b2e;font-weight:650;min-height:22px;margin:0}
+.portal-submit{margin-top:2px;justify-content:center}
+.portal-recent{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.portal-recent p{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+.portal-recent div{display:flex;flex-wrap:wrap;gap:8px}
+.portal-recent-btn{border:1px solid var(--line);background:var(--mint);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.portal-recent-btn:hover{border-color:var(--green)}
+.portal-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.portal-card h3{margin:0 0 10px;font-size:1.1rem}
+.portal-code{width:100%;margin:10px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;word-break:break-all}
+.portal-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.portal-actions .primary-button{margin-top:0}
+.portal-msg{margin:10px 0 0;font-weight:650;min-height:22px;color:var(--green)}
+.portal-msg.is-bad{color:#a23b2e}
+.portal-panel-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.portal-panel-head .portal-brand{margin-bottom:0}
+.portal-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 6px}
+.portal-stats article{background:var(--mint);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.portal-stats strong{font-size:1.6rem;color:var(--green);line-height:1.2}
+.portal-stats span{color:var(--muted);font-size:.85rem}
+.portal-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.portal-filters input{flex:1;min-width:160px}
+.portal-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.portal-table{border-collapse:collapse;width:100%;min-width:900px;font-size:.88rem;background:#fff}
+.portal-table th,.portal-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.portal-table th{background:var(--mint);font-size:.78rem;letter-spacing:.3px;position:sticky;top:0}
+.portal-table tr:last-child td{border-bottom:0}
+.portal-del{border:1px solid var(--line);background:#fff;color:#a23b2e;border-radius:8px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+.portal-empty{padding:18px;color:var(--muted);margin:0}
+.portal-form-inline{flex-direction:row;flex-wrap:wrap;align-items:flex-end}
+.portal-form-inline label{flex:1;min-width:170px}
+/* Chip pengguna di header */
+.topbar.has-portal .level{margin-left:auto}
+.portal-chip{position:relative;margin-left:12px}
+.portal-chip-btn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:650;cursor:pointer;max-width:170px}
+.portal-chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.portal-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.14);padding:8px;z-index:60}
+.portal-menu[hidden]{display:none}
+.portal-menu-who{margin:0;padding:8px 10px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.portal-menu-who small{color:var(--muted)}
+.portal-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:8px;font:inherit;cursor:pointer;color:var(--ink)}
+.portal-menu button:hover{background:var(--mint)}
+@media(max-width:720px){
+ .portal-shell{padding:22px 18px}
+ .portal-roles{grid-template-columns:1fr}
+ .portal-stats{grid-template-columns:repeat(2,1fr)}
+ .portal-chip{margin-left:8px}
+ .portal-chip-btn{padding:6px 10px;max-width:110px}
+ .topbar.has-portal .level{display:none}
+}

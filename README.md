@@ -1,4 +1,4 @@
-# ArabPride 2.4 — Koleksi 30 Materi (berbasis 2.3 Home Button Navigation)
+# ArabPride 2.5 — Portal Siswa & Guru (berbasis 2.4 Koleksi 30 Materi)
 
 ArabPride 2.3 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Seluruh materi inti dan mekanisme asesmen/permainan lama dipertahankan, lalu ditambahkan navigasi halaman berbasis Home sebagai pusat akses dan enam area belajar baru. Menu fitur tidak lagi memenuhi bagian atas setiap halaman; siswa memilih fitur dari kartu akses di Home, lalu masuk ke tampilan khusus fitur tersebut.
 
@@ -11,6 +11,8 @@ ArabPride 2.3 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Se
 - `public/arabpride-v2.js` — Home feature hub, navigasi halaman, Kamus Mini, Laboratorium Nahwu-Sharaf, Listening Corner, Writing Studio, Reading Challenge, dan Dashboard progres.
 - `public/materi30-data.js` — data baru: 30 materi untuk masing-masing Laboratorium Nahwu-Sharaf, Listening Corner, Reading Challenge, dan Writing Studio (total 120).
 - `public/materi30.js` — tampilan/logika koleksi 30 materi; hanya menambahkan blok baru di bawah isi lama tiap panel.
+- `public/portal.js` — portal masuk Siswa/Guru, profil progres per siswa, chip pengguna di header, ekspor progres siswa, dan Panel Guru (rekap, impor, CSV). Dimuat tanpa `defer` sebelum script lain.
+- `public/portal.css` — gaya portal, Panel Guru, dan chip pengguna.
 - `vercel.json` — konfigurasi situs statis.
 
 ## Pola navigasi
@@ -34,6 +36,30 @@ ArabPride 2.3 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Se
 - Mini Games (Sentence Puzzle, Tebak Jenis Kata, Deteksi Sharaf)
 - Post-test
 - Hasil Belajar
+
+## Portal Siswa & Guru
+Saat pertama dibuka, pengunjung memilih **Masuk sebagai Siswa** atau **Masuk sebagai Guru**. Sesudah masuk, halaman pertama (sapaan, quote, tombol Mulai belajar) tampil seperti biasa, dan chip nama muncul di header untuk menu pengguna/keluar.
+
+**Siswa**
+- Masuk dengan nama lengkap (wajib) dan kelas (opsional). Progres tiap siswa (Pre/Post-test, kosakata favorit, 120 materi tambahan) disimpan terpisah, sehingga beberapa siswa dapat memakai satu perangkat.
+- Masuk lagi dengan nama dan kelas yang sama akan melanjutkan progres sebelumnya (nama + kelas yang sama dianggap siswa yang sama).
+- Menu chip **Kirim progres ke guru** menghasilkan file `.json` atau kode teks untuk dikirim ke guru (WhatsApp/email).
+- Data progres lama yang sudah ada di browser sebelum portal dipasang otomatis diberikan kepada siswa pertama yang masuk.
+
+**Guru**
+- Masuk dengan kode akses guru. **Kode bawaan: `ArabPride@Guru2026` — segera ganti.**
+- Panel Guru berisi: ringkasan kelas, tabel rekap (fitur, Pre/Post, selisih, kemajuan tiap 30 materi, terakhir aktif) dengan pencarian dan filter kelas, impor file/kode progres siswa, unduh rekap CSV, dan ganti kode akses.
+- Guru juga dapat membuka aplikasi belajar untuk melihat materi; progres pratinjau guru tidak masuk rekap siswa.
+
+**Mengganti kode akses guru**
+1. Dari Panel Guru, bagian *Ganti kode akses guru* (berlaku di browser itu saja), atau
+2. Berlaku untuk semua pengunjung: buka situs, tekan F12 > Console, ketik `ArabPridePortal.hash('kode-baru-anda')`, salin hasilnya, lalu tempel pada konstanta `TEACHER_HASH` di bagian atas `public/portal.js` dan deploy ulang. (Sesudah itu, kode yang tersimpan lewat cara 1 di browser tertentu tetap mengalahkan kode bawaan di browser tersebut.)
+
+**Batasan penting (situs statis tanpa server)**
+- Portal ini adalah pembatas dasar di sisi browser, bukan sistem keamanan akun. Kode guru diperiksa di browser sehingga pengguna yang paham teknis dapat mengakalinya. Jangan menyimpan data sensitif.
+- Progres siswa tetap berada di browser/perangkat masing-masing; guru melihat rekap lintas perangkat melalui impor file/kode. Tidak ada sinkronisasi otomatis.
+- Menghapus data browser atau memakai mode privat menghapus profil siswa di perangkat itu.
+- Untuk akun, nilai, dan rekap kelas yang sungguh-sungguh sinkron dan aman, diperlukan backend/database (misalnya Supabase atau Firebase) pada pengembangan berikutnya.
 
 ## Penyimpanan progres
 Progres Kamus Mini, latihan baru, dan nilai asesmen disimpan di `localStorage` browser. Data hanya tersimpan pada browser/perangkat yang digunakan dan tidak tersinkronisasi ke perangkat lain. Tombol **Hapus progres lokal** tersedia di Dashboard.
@@ -62,7 +88,7 @@ Lalu buka alamat lokal yang ditampilkan. Alternatifnya, buka `public/index.html`
 Baca `PANDUAN_GITHUB_VERCEL.md` untuk langkah lebih rinci.
 
 ## Batasan versi ini
-- Tidak ada akun/login atau sinkronisasi database.
+- Portal siswa/guru bersifat lokal di browser (lihat bagian Portal Siswa & Guru); tidak ada akun server atau sinkronisasi database.
 - Progres tersimpan lokal di browser.
 - Listening menggunakan TTS perangkat, bukan rekaman audio studio.
 - Pemeriksaan Writing Studio masih berbasis pola latihan sederhana, bukan penilaian bahasa alami/AI.

@@ -47,3 +47,13 @@
 - [ ] Laboratorium, Listening Corner, Reading Challenge, dan Writing Studio masing-masing menampilkan Koleksi 30 Materi (nomor 1–30 dapat dibuka).
 - [ ] Progres 30 materi tetap tersimpan setelah halaman dimuat ulang dan tampil di Hasil Belajar.
 - [ ] Seluruh 120 materi baru ditelaah guru/ahli bahasa Arab sebelum dipakai sebagai penilaian resmi.
+
+## Pemeriksaan Portal Siswa & Guru (ArabPride 2.5)
+- [ ] Kunjungan pertama menampilkan portal dengan pilihan Siswa dan Guru.
+- [ ] Masuk siswa (nama + kelas) membuka halaman pembuka; chip nama tampil di header.
+- [ ] Keluar lalu masuk sebagai siswa lain: progres tidak tercampur; masuk kembali dengan nama sama memulihkan progres.
+- [ ] Menu **Kirim progres ke guru** mengunduh file .json dan menampilkan kode.
+- [ ] Masuk guru dengan kode bawaan berhasil; kode salah ditolak.
+- [ ] **Kode akses guru bawaan sudah diganti** (lihat README).
+- [ ] Impor file/kode progres menambah siswa pada rekap; unduh CSV berfungsi.
+- [ ] Semua fitur lama (Home, 11 fitur, 120 materi tambahan, Dashboard) tetap berfungsi setelah masuk.
