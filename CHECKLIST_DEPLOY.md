@@ -57,3 +57,12 @@
 - [ ] **Kode akses guru bawaan sudah diganti** (lihat README).
 - [ ] Impor file/kode progres menambah siswa pada rekap; unduh CSV berfungsi.
 - [ ] Semua fitur lama (Home, 11 fitur, 120 materi tambahan, Dashboard) tetap berfungsi setelah masuk.
+
+## Pemeriksaan Alur Belajar Terpandu (ArabPride 2.6)
+- [ ] Siswa baru melihat banner "Mulai dari Pre-test" dan lencana "Mulai di sini" pada Pre-test.
+- [ ] Setelah Pre-test dikerjakan, banner pindah ke tahap "jelajahi fitur" dan menyarankan fitur berikutnya.
+- [ ] Menekan Post-test lebih awal menampilkan peringatan; "Tetap lanjut Post-test" tetap membuka Post-test.
+- [ ] Setelah semua fitur belajar selesai, Post-test terbuka tanpa peringatan.
+- [ ] Setelah Post-test, banner menampilkan selisih nilai dan mengarah ke Dashboard Perkembangan.
+- [ ] Akun Guru tidak melihat banner, lencana, maupun peringatan.
+- [ ] Semua fitur lama tetap berfungsi.

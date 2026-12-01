@@ -1,4 +1,4 @@
-# ArabPride 2.5 — Portal Siswa & Guru (berbasis 2.4 Koleksi 30 Materi)
+# ArabPride 2.6 — Alur Belajar Terpandu (berbasis 2.5 Portal Siswa & Guru)
 
 ArabPride 2.3 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Seluruh materi inti dan mekanisme asesmen/permainan lama dipertahankan, lalu ditambahkan navigasi halaman berbasis Home sebagai pusat akses dan enam area belajar baru. Menu fitur tidak lagi memenuhi bagian atas setiap halaman; siswa memilih fitur dari kartu akses di Home, lalu masuk ke tampilan khusus fitur tersebut.
 
@@ -13,6 +13,8 @@ ArabPride 2.3 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Se
 - `public/materi30.js` — tampilan/logika koleksi 30 materi; hanya menambahkan blok baru di bawah isi lama tiap panel.
 - `public/portal.js` — portal masuk Siswa/Guru, profil progres per siswa, chip pengguna di header, ekspor progres siswa, dan Panel Guru (rekap, impor, CSV). Dimuat tanpa `defer` sebelum script lain.
 - `public/portal.css` — gaya portal, Panel Guru, dan chip pengguna.
+- `public/alur.js` — panduan alur belajar di halaman Home: banner empat langkah, lencana pada kartu fitur, dan peringatan lunak sebelum Post-test. Hanya membaca progres; tidak mengubah kode fitur lama.
+- `public/alur.css` — gaya banner alur, lencana kartu, dan jendela peringatan.
 - `vercel.json` — konfigurasi situs statis.
 
 ## Pola navigasi
@@ -36,6 +38,17 @@ ArabPride 2.3 adalah pengembangan dari proyek HTML, CSS, dan JavaScript asli. Se
 - Mini Games (Sentence Puzzle, Tebak Jenis Kata, Deteksi Sharaf)
 - Post-test
 - Hasil Belajar
+
+## Alur belajar terpandu
+Di halaman pilihan fitur (Home) siswa melihat banner **Alur belajarmu** dengan empat langkah: **Pre-test → Jelajahi fitur belajar → Post-test → Hasil Belajar**. Langkah yang sedang berjalan disorot, dan banner menampilkan satu tombol aksi yang menyesuaikan progres:
+1. Pre-test belum dikerjakan → tombol *Mulai Pre-test*.
+2. Pre-test selesai, fitur belajar belum lengkap → tombol membuka fitur berikutnya yang belum selesai.
+3. Semua fitur belajar selesai → tombol *Kerjakan Post-test*.
+4. Post-test selesai → ringkasan naik/turun nilai dan tombol *Buka Dashboard Perkembangan*.
+
+Kartu fitur diberi lencana kecil (*Mulai di sini*, *Berikutnya*, *Setelah belajar*, *Waktunya*, *✓ Selesai*). Fitur belajar yang dihitung sama dengan daftar pada Dashboard Perkembangan: Ruang Baca, Kamus Mini, Laboratorium Nahwu-Sharaf, Listening Corner, Writing Studio, dan Reading Challenge. Analisis Nahwu-Sharaf dan Mini Games bersifat pelengkap dan tidak dihitung.
+
+**Pengunci lunak Post-test.** Jika siswa menekan Post-test sebelum Pre-test dikerjakan atau sebelum semua fitur belajar selesai, muncul jendela peringatan dengan dua pilihan: kembali belajar (diarahkan ke Pre-test atau fitur berikutnya) atau tetap lanjut ke Post-test. Tidak ada fitur yang dikunci. Banner, lencana, dan peringatan tidak ditampilkan untuk akun Guru.
 
 ## Portal Siswa & Guru
 Saat pertama dibuka, pengunjung memilih **Masuk sebagai Siswa** atau **Masuk sebagai Guru**. Sesudah masuk, halaman pertama (sapaan, quote, tombol Mulai belajar) tampil seperti biasa, dan chip nama muncul di header untuk menu pengguna/keluar.
