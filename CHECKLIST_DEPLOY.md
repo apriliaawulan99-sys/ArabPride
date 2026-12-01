@@ -2,7 +2,7 @@
 
 ## Sebelum unggah
 - [ ] ZIP diekstrak.
-- [ ] Folder `public` berisi `index.html`, `style.css`, `extra.js`, `enhancements.js`, dan `arabpride-v2.js`.
+- [ ] Folder `public` berisi `index.html`, `style.css`, `extra.js`, `enhancements.js`, `arabpride-v2.js`, `materi30-data.js`, dan `materi30.js`.
 - [ ] `vercel.json` berada di folder utama.
 - [ ] Tidak ada API key atau data pribadi siswa.
 - [ ] Materi/kunci jawaban tambahan ditelaah guru bahasa Arab.
@@ -44,3 +44,6 @@
 - [x] Kartu Home membuka tampilan fitur tersendiri.
 - [x] Tombol Kembali dan Beranda tersedia pada halaman fitur.
 - [x] Logo header mengarah kembali ke Home.
+- [ ] Laboratorium, Listening Corner, Reading Challenge, dan Writing Studio masing-masing menampilkan Koleksi 30 Materi (nomor 1–30 dapat dibuka).
+- [ ] Progres 30 materi tetap tersimpan setelah halaman dimuat ulang dan tampil di Hasil Belajar.
+- [ ] Seluruh 120 materi baru ditelaah guru/ahli bahasa Arab sebelum dipakai sebagai penilaian resmi.

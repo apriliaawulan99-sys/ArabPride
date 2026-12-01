@@ -163,3 +163,38 @@ body:has(.home-screen:not([hidden])){overflow-x:hidden}
 /* Tombol kembali ke halaman pembuka di Home */
 .home-back-row{display:flex;justify-content:flex-start;margin:0 0 4px}
 .home-back-row .secondary{padding:9px 16px;font-size:.9rem}
+
+/* ===== ArabPride 2.4 — Koleksi 30 materi (komponen baru, tidak mengubah gaya lama) ===== */
+.m30{margin-top:34px;padding-top:24px;border-top:2px dashed var(--line)}
+.m30-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+.m30-head h4{margin:2px 0 4px;font-size:21px}
+.m30-groups{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.m30-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin:12px 0 4px}
+.m30-chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 0;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.m30-chip:hover{background:#eef3e6}
+.m30-chip.done{background:#e4efd9;border-color:#b9d3a5;color:#3f6a39}
+.m30-chip.done::after{content:" ✓";font-size:10px}
+.m30-chip.active{background:#617d4f;border-color:#617d4f;color:#fff}
+.m30-chip[hidden]{display:none}
+.m30-card{margin-top:16px}
+.m30-meta{font-size:12px;font-weight:700;color:var(--green);margin:0 0 6px}
+.m30-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.m30-hidden{display:none!important}
+.m30-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.m30-nav .secondary:disabled{opacity:.45;cursor:not-allowed}
+.m30-pos{font-size:12px;color:var(--muted);font-weight:700}
+.m30-note{background:#f6f2e4;border:1px solid #e8dfca;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:13.5px;line-height:1.7}
+.m30-note summary{cursor:pointer;font-weight:700;color:var(--green)}
+.m30-note p{margin:8px 0 2px}
+.m30-title{font:25px/1.8 "Traditional Arabic","Noto Naskh Arabic",serif;margin:4px 0 0;color:#526d43;text-align:right}
+.m30-passage{font:25px/2.15 "Traditional Arabic","Noto Naskh Arabic",serif;background:#f5f1e4;border:1px solid #e8dfca;border-radius:12px;padding:16px 18px;margin:10px 0;text-align:right}
+.m30-q{border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px;margin:12px 0;background:#fffdf8}
+.m30-q legend{font-weight:700;padding:0 6px}
+.m30-qres{display:block;margin-top:4px;font-weight:700}
+.m30-qres.ok{color:#3f6a39}.m30-qres.no{color:#a2532f}
+.m30-words{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:8px 0}
+.m30-word{border:1px solid #cddcbd;background:#eef3e6;color:#3d5a36;border-radius:20px;padding:6px 14px;font:20px/1.6 "Traditional Arabic","Noto Naskh Arabic",serif;cursor:pointer}
+.m30-word:hover{background:#e0ebd2}
+.m30-card textarea{width:100%;font:22px/1.8 "Traditional Arabic","Noto Naskh Arabic",serif}
+.m30-model{font:22px/1.8 "Traditional Arabic","Noto Naskh Arabic",serif;color:#526d43}
+@media(max-width:720px){.m30-head{flex-direction:column;gap:6px}.m30-chips{grid-template-columns:repeat(auto-fill,minmax(38px,1fr))}.m30-passage,.m30-title{font-size:22px}.m30-groups .tab{flex:1 1 45%}}
